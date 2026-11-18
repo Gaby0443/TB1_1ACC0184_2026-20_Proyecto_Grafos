@@ -1,4 +1,6 @@
 import sys
+
+import os
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -446,8 +448,8 @@ async def pagina_principal():
 
 if __name__ == "__main__":
     ui.run(
-        title="Rutas · Lima",
-        host="127.0.0.1",
-        port=8080,
-        reload=False,
+        title="Optimizador de rutas - Lima",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8080)),
+        reload=False
     )
