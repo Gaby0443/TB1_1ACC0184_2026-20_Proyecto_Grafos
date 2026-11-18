@@ -1,0 +1,263 @@
+:root {
+    --borgona: #7c1d32;
+    --borgona-hover: #5e1526;
+    --borgona-suave: #fdf2f4;
+    --borgona-borde: #f3d0d7;
+    --fondo: #f8f6f6;
+    --blanco: #ffffff;
+    --texto: #1c1416;
+    --secundario: #6e5d60;
+    --borde: #e8e1e2;
+    --verde: #15803d;
+    --rojo: #c2410c;
+    --alto-encabezado: 68px;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Encabezado */
+
+.encabezado {
+    height: var(--alto-encabezado);
+    padding: 0 28px;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-acento {
+    width: 3.5px;
+    height: 30px;
+    background: var(--borgona);
+    border-radius: 99px;
+}
+
+.encabezado-titulo {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--texto);
+}
+
+.encabezado-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--secundario);
+}
+
+/* Disposición */
+
+.contenido {
+    padding: 16px 28px 24px;
+    height: calc(100vh - var(--alto-encabezado));
+    min-height: 560px;
+}
+
+/* Panel */
+
+.panel {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 22px;
+    overflow-y: auto;
+    box-shadow: 0 1px 3px rgba(28, 20, 22, 0.05);
+}
+
+.seccion {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secundario);
+}
+
+.ayuda {
+    font-size: 12px;
+    color: var(--secundario);
+}
+
+/* Puntos origen / destino */
+
+.punto {
+    padding: 10px 12px;
+    background: var(--fondo);
+    border-radius: 12px;
+}
+
+.punto-marca {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--blanco);
+}
+
+.punto-origen {
+    background: var(--verde);
+    box-shadow: 0 0 0 1px var(--verde);
+}
+
+.punto-destino {
+    background: var(--rojo);
+    box-shadow: 0 0 0 1px var(--rojo);
+}
+
+.punto-rol {
+    font-size: 11px;
+    color: var(--secundario);
+}
+
+.calle {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.calle.vacio {
+    font-weight: 400;
+    color: #9e8f92;
+}
+
+/* Campos */
+
+.panel .q-field--outlined .q-field__control {
+    border-radius: 10px;
+}
+
+/* Botones */
+
+.panel .q-btn {
+    min-height: 42px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.panel .q-btn.bg-primary:not(.disabled):hover {
+    background: var(--borgona-hover) !important;
+}
+
+.boton-secundario {
+    color: var(--secundario) !important;
+}
+
+.boton-secundario:hover {
+    background: var(--borgona-suave) !important;
+    color: var(--borgona) !important;
+}
+
+/* Resultados */
+
+.tile {
+    padding: 12px;
+    background: var(--borgona-suave);
+    border: 1px solid var(--borgona-borde);
+    border-radius: 12px;
+}
+
+.tile-titulo {
+    font-size: 11px;
+    color: var(--secundario);
+}
+
+.tile-valor {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--borgona);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Mapa */
+
+.mapa {
+    position: relative;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(28, 20, 22, 0.05);
+}
+
+.mapa .leaflet-container {
+    background: #ede9ea;
+    font-family: inherit;
+}
+
+.mapa .leaflet-control-zoom {
+    border: none !important;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(28, 20, 22, 0.15);
+}
+
+.mapa .leaflet-control-zoom a {
+    color: var(--texto);
+}
+
+.mapa .leaflet-control-zoom a:hover {
+    background: var(--borgona-suave);
+    color: var(--borgona);
+}
+
+/* Marcadores */
+
+.pin {
+    border: 4px solid var(--blanco);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(28, 20, 22, 0.35);
+}
+
+.pin-origen {
+    background: var(--verde);
+}
+
+.pin-destino {
+    background: var(--rojo);
+}
+
+/* Menú contextual */
+
+.q-menu {
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(28, 20, 22, 0.16);
+}
+
+.q-menu .q-item {
+    min-height: 42px;
+    font-size: 14px;
+}
+
+.q-menu .q-item:hover {
+    background: var(--borgona-suave);
+    color: var(--borgona);
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 900px) {
+
+    .contenido {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px;
+    }
+
+    .panel {
+        width: 100%;
+    }
+
+    .mapa {
+        width: 100%;
+        height: 480px;
+    }
+
+    .encabezado {
+        padding: 0 16px;
+    }
+}
