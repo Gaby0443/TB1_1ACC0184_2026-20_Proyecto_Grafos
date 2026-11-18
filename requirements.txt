@@ -1,0 +1,8 @@
+nicegui
+osmnx
+networkx
+scikit-learn
+numpy
+pandas
+matplotlib
+shapely
