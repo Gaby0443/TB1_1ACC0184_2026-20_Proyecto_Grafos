@@ -1,6 +1,5 @@
 nicegui
 osmnx
-networkx
 scikit-learn
 numpy
 pandas

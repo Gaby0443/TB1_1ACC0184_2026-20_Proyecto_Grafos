@@ -1,8 +1,7 @@
-
 from collections import deque
 
 
-def bfs(G, origen, destino): #ruta con menor numero de aristas pero no necesariamente menor costo
+def bfs(G, origen, destino):
 
     cola = deque([origen])
 
@@ -19,7 +18,7 @@ def bfs(G, origen, destino): #ruta con menor numero de aristas pero no necesaria
         if actual == destino:
             break
 
-        for vecino in G.successors(actual):
+        for vecino in G.sucesores(actual):
 
             if vecino not in visitados:
 
