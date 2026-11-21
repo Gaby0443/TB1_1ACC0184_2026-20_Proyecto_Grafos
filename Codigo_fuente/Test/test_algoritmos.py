@@ -1,5 +1,8 @@
-
+import sys
 import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from grafo import cargar_grafo, obtener_componente_principal
 from trafico import aplicar_trafico
@@ -20,10 +23,8 @@ def calcular_metricas(G, ruta):
 
     for u, v in zip(ruta[:-1], ruta[1:]):
 
-        aristas = G.get_edge_data(u, v)
-
         datos = min(
-            aristas.values(),
+            G.aristas(u, v),
             key=lambda x: x["costo"]
         )
 
@@ -33,14 +34,11 @@ def calcular_metricas(G, ruta):
     return distancia, costo
 
 
-# Cargar red vial
 G = cargar_grafo()
 G = obtener_componente_principal(G)
 
-# Escenario de tráfico
 G = aplicar_trafico(G, "punta_manana")
 
-# Mantener los mismos nodos de las pruebas anteriores
 origen = 108009619
 destino = 14015639177
 
@@ -90,7 +88,6 @@ for nombre, algoritmo in algoritmos.items():
         print("Costo:", round(costo, 2))
 
 
-# Validar que Dijkstra y A* obtienen el mismo costo óptimo
 costo_dijkstra = resultados["Dijkstra"]["costo"]
 costo_astar = resultados["A*"]["costo"]
 

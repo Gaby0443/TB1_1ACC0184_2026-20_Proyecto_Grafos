@@ -1,6 +1,3 @@
-
-# trafico.py
-
 FACTORES_TRAFICO = {
     "valle": {
         "motorway": 1.00,
@@ -65,13 +62,10 @@ def aplicar_trafico(G, escenario):
             f"Escenario no válido: {escenario}"
         )
 
-    G_ponderado = G.copy()
+    G_ponderado = G.copia()
     factores = FACTORES_TRAFICO[escenario]
 
-    for u, v, k, datos in G_ponderado.edges(
-        keys=True,
-        data=True
-    ):
+    for datos in G_ponderado.todas_las_aristas():
 
         longitud = float(datos["length"])
 

@@ -5,7 +5,6 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
-import osmnx as ox
 from nicegui import ui
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -61,12 +60,9 @@ def normalizar_nombre(nombre):
 
 
 def obtener_nombre_calle(G, nodo):
-    conexiones = list(G.out_edges(nodo, keys=True, data=True))
-    conexiones += list(G.in_edges(nodo, keys=True, data=True))
-
     candidatos = []
 
-    for _, _, _, datos in conexiones:
+    for datos in G.aristas_de(nodo):
         nombre = normalizar_nombre(datos.get("name"))
         if nombre:
             candidatos.append((float(datos.get("length", 0)), nombre))
@@ -88,7 +84,7 @@ def obtener_nombre_calle(G, nodo):
 
 def obtener_arista(G, u, v):
     return min(
-        G.get_edge_data(u, v).values(),
+        G.aristas(u, v),
         key=lambda datos: datos["costo"],
     )
 
@@ -113,9 +109,10 @@ def coordenadas_ruta(G, ruta):
         geometria = datos.get("geometry")
 
         if geometria is not None:
-            puntos = [(float(lat), float(lon)) for lon, lat in geometria.coords]
+            # la geometría ya viene como lista de (lat, lon)
+            puntos = list(geometria)
 
-            inicio = (float(G.nodes[u]["y"]), float(G.nodes[u]["x"]))
+            inicio = (float(G.nodos[u]["y"]), float(G.nodos[u]["x"]))
 
             d_primero = (
                 (puntos[0][0] - inicio[0]) ** 2
@@ -130,8 +127,8 @@ def coordenadas_ruta(G, ruta):
                 puntos.reverse()
         else:
             puntos = [
-                (float(G.nodes[u]["y"]), float(G.nodes[u]["x"])),
-                (float(G.nodes[v]["y"]), float(G.nodes[v]["x"])),
+                (float(G.nodos[u]["y"]), float(G.nodos[u]["x"])),
+                (float(G.nodos[v]["y"]), float(G.nodos[v]["x"])),
             ]
 
         puntos_totales.extend(puntos)
@@ -160,7 +157,7 @@ def ejecutar_algoritmo(G, nombre, origen, destino):
 
 @ui.page("/")
 async def pagina_principal():
-    ui.page_title("Rutas · Lima")
+    ui.page_title("Rutas - Lima")
     ui.colors(primary="#7c1d32")
     ui.add_head_html(
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -179,8 +176,8 @@ async def pagina_principal():
         "posicion_contexto": None,
     }
 
-    latitudes = [float(d["y"]) for _, d in G.nodes(data=True)]
-    longitudes = [float(d["x"]) for _, d in G.nodes(data=True)]
+    latitudes = [float(d["y"]) for d in G.nodos.values()]
+    longitudes = [float(d["x"]) for d in G.nodos.values()]
 
     sur, norte = min(latitudes), max(latitudes)
     oeste, este = min(longitudes), max(longitudes)
@@ -196,7 +193,7 @@ async def pagina_principal():
     with ui.row().classes("encabezado w-full items-center gap-3"):
         ui.element("div").classes("encabezado-acento")
         with ui.column().classes("gap-0"):
-            ui.label("Rutas Lima").classes("encabezado-titulo")
+            ui.label("Rutas de Lima").classes("encabezado-titulo")
             ui.label("Miraflores · San Isidro · Surquillo").classes(
                 "encabezado-sub"
             )
@@ -261,7 +258,7 @@ async def pagina_principal():
                     for clave, titulo in (
                         ("distancia", "Distancia"),
                         ("costo", "Costo"),
-                        ("explorados", "Explorados"),
+                        ("explorados", "Nodos Explorados"),
                         ("tiempo", "Tiempo"),
                     ):
                         with ui.element("div").classes("tile"):
@@ -326,9 +323,7 @@ async def pagina_principal():
 
         lat, lon = posicion
 
-        nodo, distancia = ox.distance.nearest_nodes(
-            G, X=lon, Y=lat, return_dist=True
-        )
+        nodo, distancia = G.nodo_mas_cercano(lat, lon)
 
         if distancia > 200:
             ui.notify("El punto está lejos de la red vial.", type="warning")
@@ -343,8 +338,8 @@ async def pagina_principal():
         estado[tipo] = nodo
 
         posicion_nodo = (
-            float(G.nodes[nodo]["y"]),
-            float(G.nodes[nodo]["x"]),
+            float(G.nodos[nodo]["y"]),
+            float(G.nodos[nodo]["x"]),
         )
 
         marcador = estado[f"marcador_{tipo}"]
