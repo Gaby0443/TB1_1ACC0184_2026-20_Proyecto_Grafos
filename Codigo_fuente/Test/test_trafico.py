@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from grafo import cargar_grafo, obtener_componente_principal
 from trafico import aplicar_trafico
@@ -19,18 +23,12 @@ for escenario in escenarios:
 
     costos = [
         datos["costo"]
-        for u, v, k, datos in G_test.edges(
-            keys=True,
-            data=True
-        )
+        for datos in G_test.todas_las_aristas()
     ]
 
     factores = [
         datos["factor_trafico"]
-        for u, v, k, datos in G_test.edges(
-            keys=True,
-            data=True
-        )
+        for datos in G_test.todas_las_aristas()
     ]
 
     print(f"\nEscenario: {escenario}")

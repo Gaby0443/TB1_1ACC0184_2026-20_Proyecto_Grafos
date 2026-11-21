@@ -1,5 +1,4 @@
-
-def dfs(G, origen, destino): #entruca una ruta si existe, pero no garantiza el menor numero de aristas ni el menor costo
+def dfs(G, origen, destino):
 
     pila = [origen]
 
@@ -16,7 +15,7 @@ def dfs(G, origen, destino): #entruca una ruta si existe, pero no garantiza el m
         if actual == destino:
             break
 
-        for vecino in G.successors(actual):
+        for vecino in G.sucesores(actual):
 
             if vecino not in visitados:
 

@@ -1,8 +1,7 @@
-
 import heapq
 
 
-def dijkstra(G, origen, destino): 
+def dijkstra(G, origen, destino):
 
     cola = [(0.0, origen)]
     distancias = {origen: 0.0}
@@ -24,13 +23,11 @@ def dijkstra(G, origen, destino):
         if actual == destino:
             break
 
-        for vecino in G.successors(actual):
-
-            aristas = G.get_edge_data(actual, vecino)
+        for vecino in G.sucesores(actual):
 
             peso = min(
                 datos["costo"]
-                for datos in aristas.values()
+                for datos in G.aristas(actual, vecino)
             )
 
             nuevo_costo = costo_actual + peso
