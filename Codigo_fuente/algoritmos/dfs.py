@@ -1,15 +1,21 @@
 def dfs(G, origen, destino):
 
-    pila = [origen]
+    pila = [(origen, None)]
 
-    visitados = {origen}
-    padres = {origen: None}
+    visitados = set()
+    padres = {}
 
     nodos_explorados = 0
 
     while pila:
 
-        actual = pila.pop()
+        actual, padre = pila.pop()
+
+        if actual in visitados:
+            continue
+
+        visitados.add(actual)
+        padres[actual] = padre
         nodos_explorados += 1
 
         if actual == destino:
@@ -18,12 +24,9 @@ def dfs(G, origen, destino):
         for vecino in G.sucesores(actual):
 
             if vecino not in visitados:
+                pila.append((vecino, actual))
 
-                visitados.add(vecino)
-                padres[vecino] = actual
-                pila.append(vecino)
-
-    if destino not in padres:
+    if destino not in visitados:
         return None, nodos_explorados
 
     ruta = []
