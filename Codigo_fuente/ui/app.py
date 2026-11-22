@@ -109,7 +109,6 @@ def coordenadas_ruta(G, ruta):
         geometria = datos.get("geometry")
 
         if geometria is not None:
-            # la geometría ya viene como lista de (lat, lon)
             puntos = list(geometria)
 
             inicio = (float(G.nodos[u]["y"]), float(G.nodos[u]["x"]))
@@ -151,6 +150,7 @@ def ejecutar_algoritmo(G, nombre, origen, destino):
         "distancia": distancia,
         "costo": costo,
         "explorados": explorados,
+        "nodos_ruta": len(ruta),
         "tiempo_ms": tiempo_ms,
     }
 
@@ -188,7 +188,6 @@ async def pagina_principal():
     ]
     centro = ((sur + norte) / 2, (oeste + este) / 2)
 
-    # ---------------- Encabezado ----------------
 
     with ui.row().classes("encabezado w-full items-center gap-3"):
         ui.element("div").classes("encabezado-acento")
@@ -198,7 +197,6 @@ async def pagina_principal():
                 "encabezado-sub"
             )
 
-    # ---------------- Contenido ----------------
 
     with ui.row().classes("w-full items-stretch gap-4 flex-nowrap contenido"):
 
@@ -258,7 +256,7 @@ async def pagina_principal():
                     for clave, titulo in (
                         ("distancia", "Distancia"),
                         ("costo", "Costo"),
-                        ("explorados", "Nodos Explorados"),
+                        ("nodos_ruta", "Nodos en la ruta"),
                         ("tiempo", "Tiempo"),
                     ):
                         with ui.element("div").classes("tile"):
@@ -287,7 +285,6 @@ async def pagina_principal():
                     on_click=lambda: seleccionar_punto("destino"),
                 )
 
-    # ---------------- Lógica ----------------
 
     def actualizar_boton():
         listo = estado["origen"] is not None and estado["destino"] is not None
@@ -413,7 +410,7 @@ async def pagina_principal():
 
         valores["distancia"].set_text(f"{resultado['distancia']:.2f} km")
         valores["costo"].set_text(f"{resultado['costo']:.1f}")
-        valores["explorados"].set_text(f"{resultado['explorados']:,}")
+        valores["nodos_ruta"].set_text(f"{resultado['nodos_ruta']:,}")
         valores["tiempo"].set_text(f"{resultado['tiempo_ms']:.2f} ms")
 
     def limpiar_seleccion():
