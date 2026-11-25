@@ -256,7 +256,7 @@ async def pagina_principal():
                     for clave, titulo in (
                         ("distancia", "Distancia"),
                         ("costo", "Costo"),
-                        ("nodos_ruta", "Nodos en la ruta"),
+                        ("explorados", "Nodos explorados"),
                         ("tiempo", "Tiempo"),
                     ):
                         with ui.element("div").classes("tile"):
@@ -410,7 +410,7 @@ async def pagina_principal():
 
         valores["distancia"].set_text(f"{resultado['distancia']:.2f} km")
         valores["costo"].set_text(f"{resultado['costo']:.1f}")
-        valores["nodos_ruta"].set_text(f"{resultado['nodos_ruta']:,}")
+        valores["explorados"].set_text(f"{resultado['explorados']:,}")
         valores["tiempo"].set_text(f"{resultado['tiempo_ms']:.2f} ms")
 
     def limpiar_seleccion():
